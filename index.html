@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <style>
+    :root{--green:#25D366;--dark:#0b141a;--card:rgba(11,20,26,.85)}
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto}
+    body{margin:0;min-height:100vh;background:url('https://b.top4top.io/p_3689hdvr40.jpeg') center/cover no-repeat;color:#fff}
+    .overlay{min-height:100vh;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.7));display:flex;align-items:center;justify-content:center;padding:16px}
+    .card{width:100%;max-width:380px;background:var(--card);border-radius:14px;padding:18px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+    .top{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+    .build{font-size:12px;opacity:.8}
+    .lang{align-self:flex-end}
+    select{background:#111;color:#fff;border:1px solid #2a2f33;border-radius:8px;padding:6px 8px}
+    h1{font-size:20px;margin:6px 0 2px}
+    .sub{font-size:13px;opacity:.85}
+    label{font-size:13px;opacity:.9}
+    input{width:100%;margin-top:6px;background:#0f1a20;border:1px solid #2a2f33;border-radius:10px;padding:12px;color:#fff}
+    .btn{margin-top:14px;width:100%;border:none;border-radius:12px;padding:12px;font-weight:600;cursor:pointer}
+    .primary{background:var(--green);color:#062e1b}
+    .ghost{background:transparent;color:#fff;border:1px solid #2a2f33}
+    .row{display:flex;gap:10px}
+    .note{font-size:12px;opacity:.75;margin-top:8px}
+    .center{text-align:center}
+    .hidden{display:none}
+    .badge{display:inline-block;margin-top:8px;background:#0f1a20;border:1px dashed #2a2f33;border-radius:10px;padding:8px 10px}
+    .ok{color:#9cffc6}
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="card">
+      <div class="top">
+        <div class="build">Build by Whanx708</div>
+        <div class="lang">
+          <select id="lang">
+            <option>Indonesia</option>
+            <option>English</option>
+          </select>
+        </div>
+      </div><!-- STEP 1 -->
+  <div id="step1">
+    <h1>Masukkan nomor</h1>
+    
+    <label>Nomor telepon</label>
+    <input id="phone" placeholder="+628xxxxxxxxxx" />
+    <button class="btn primary" onclick="toVerify()">Lanjut</button>
+    
+  </div>
+
+  <!-- STEP 2 -->
+  <div id="step2" class="hidden">
+    <h1>Verifikasi</h1>
+    <div class="sub">Masukkan kode</div>
+    <input placeholder="Masukkan kode" />
+    <button class="btn primary" onclick="toResult()">Verifikasi</button>
+    <button class="btn ghost" onclick="back()">Kembali</button>
+  </div>
+
+  <!-- STEP 3 -->
+  <div id="step3" class="hidden center">
+    <div class="badge ok">ban user successful</div>
+    <p>#Riss XD<br/>#Whanx 708</p>
+    <div class="row">
+      <button class="btn primary" onclick="reset()">Lanjutkan 😈</button>
+      <button class="btn ghost" onclick="alert('Laporkan masalah dikirim')">Laporkan masalah</button>
+    </div>
+  </div>
+
+</div>
+
+  </div>  <script>
+    const s1=document.getElementById('step1');
+    const s2=document.getElementById('step2');
+    const s3=document.getElementById('step3');
+    function toVerify(){ if(!document.getElementById('phone').value){alert('Isi nomor dulu');return;} s1.classList.add('hidden'); s2.classList.remove('hidden'); }
+    function toResult(){ s2.classList.add('hidden'); s3.classList.remove('hidden'); }
+    function back(){ s2.classList.add('hidden'); s1.classList.remove('hidden'); }
+    function reset(){ s3.classList.add('hidden'); s1.classList.remove('hidden'); document.getElementById('phone').value=''; }
+  </script></body>
+</html>
